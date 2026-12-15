@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f8d5dc" />
+  <meta name="description" content="For Disha" />
+  <meta name="robots" content="noindex,nofollow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="For Disha &#9829;" />
+  <meta property="og:description" content="A little book of us." />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="For Disha &#9829;" />
+  <title>For Disha &#9829;</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9D%A4%EF%B8%8F%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+
+  <!-- Music: put a file you own or have the rights to in this folder and set src, e.g. src="music/our-song.mp3" -->
+  <audio id="music" loop preload="none" src=""></audio>
+  <button class="music-btn" id="musicBtn" type="button" aria-pressed="false" aria-label="Turn soft music on" title="Soft music">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12" /><circle cx="6.5" cy="18" r="2.5"/><circle cx="16.5" cy="16" r="2.5"/></svg>
+    <span class="music-off" aria-hidden="true"></span>
+  </button>
+
+  <!-- 1. INTRO -->
+  <section class="intro" id="intro">
+    <div class="intro-inner">
+      <p class="eyebrow" id="introEyebrow">a letter from my heart</p>
+      <h1 class="script intro-title" id="introTitle">For Disha</h1>
+      <p class="script intro-nick" id="introNick">my bub</p>
+      <div class="divider" aria-hidden="true"><span></span><i>&#10084;</i><span></span></div>
+      <p class="intro-line" id="introLine"></p>
+      <div class="counter" id="counter" hidden>
+        <span class="counter-num" id="counterNum">0</span>
+        <span class="counter-label">days of us</span>
+      </div>
+      <button class="open-btn" id="openBtn" type="button">
+        <span>Open our memories</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7.5-4.6-9.6-9.1C.8 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 6 3.9 4.4 7.4C19.5 16.4 12 21 12 21z"/></svg>
+      </button>
+      <p class="intro-from" id="introFrom"></p>
+    </div>
+  </section>
+
+  <!-- 2. TIMELINE -->
+  <main class="timeline-wrap" id="story" hidden>
+    <header class="story-head reveal">
+      <p class="eyebrow">our timeline</p>
+      <h2 class="script story-title" id="storyTitle">Our Memories</h2>
+      <p class="story-sub" id="storySub"></p>
+    </header>
+
+    <ol class="timeline" id="timeline"></ol>
+
+    <!-- SORRY -->
+    <section class="sorry" id="sorry">
+      <div class="sorry-card reveal">
+        <div class="sorry-heart" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.8 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 6 3.9 4.4 7.4C19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+        <h2 class="script sorry-title" id="sorryTitle">I'm sorry, bub</h2>
+        <div class="sorry-text" id="sorryText"></div>
+        <p class="script sorry-sign" id="sorrySign"></p>
+      </div>
+    </section>
+
+    <!-- 3. FINAL PAGE -->
+    <section class="final" id="final">
+      <div class="final-card reveal">
+        <div class="heart-pulse" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-9.6-9.1C.8 8.4 3 4.5 6.8 4.5c2.1 0 3.6 1.1 5.2 3 1.6-1.9 3.1-3 5.2-3 3.8 0 6 3.9 4.4 7.4C19.5 16.4 12 21 12 21z"/></svg>
+        </div>
+        <h2 class="script final-title" id="finalTitle">For you, bub</h2>
+        <div class="final-text" id="finalText"></div>
+        <p class="script final-sign" id="finalSign"></p>
+      </div>
+
+      <!-- ENDING: gentle choice, on-page only -->
+      <div class="ending" id="ending">
+        <div class="ending-choices" id="endingChoices">
+          <button class="end-btn end-talk" id="talkBtn" type="button">Can we talk?</button>
+          <button class="end-btn end-time" id="timeBtn" type="button">I need time</button>
+        </div>
+        <p class="ending-reply" id="endingReply" role="status" aria-live="polite" hidden></p>
+      </div>
+      <button class="replay-btn end-replay" id="replayBtn2" type="button">Back to the beginning</button>
+      <p class="footer-note" id="footerNote"></p>
+    </section>
+  </main>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button class="lb-close" id="lbClose" type="button" aria-label="Close">&times;</button>
+    <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Previous photo">&#8249;</button>
+    <figure class="lb-figure">
+      <div class="lb-polaroid">
+        <img id="lbImg" src="" alt="" />
+        <video id="lbVideo" playsinline webkit-playsinline controls preload="none" hidden></video>
+        <figcaption>
+          <span class="lb-date" id="lbDate"></span>
+          <span class="lb-title" id="lbTitle"></span>
+        </figcaption>
+      </div>
+    </figure>
+    <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Next photo">&#8250;</button>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
